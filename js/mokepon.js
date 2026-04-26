@@ -22,13 +22,33 @@ const spanVidasJugador = document.getElementById('vidas-jugador')
 const spanVidasEnemigo = document.getElementById('vidas-enemigo')
 
 const sectionMensajes = document.getElementById('resultado')
-const ataqueDelJugador = document.getElementById('ataques-del-jugador') 
+const ataqueDelJugador = document.getElementById('ataques-del-jugador')
 const ataqueDelEnemigo = document.getElementById('ataques-del-enemigo')
 
 let ataqueJugador
 let ataqueEnemigo
 let vidasJugador = 3
 let vidasEnemigo = 3
+
+class Mokepon {
+  constructor(nombre, foto, vida) {
+    this.nombre = nombre
+    this.foto = foto
+    this.vida = vida
+  }
+}
+
+let hipodoge = new Mokepon('Hipodoge', './assets/hipodoge.png', 5)
+
+let capipepo = new Mokepon('Capipepo', './assets/capipepo.png', 5)
+
+let ratigueya = new Mokepon('Ratigueya', './assets/retigueya.png', 5)
+
+let langostelvis = new Mokepon('Langostelvis', './assets/langostelvis.png', 5)
+
+let tucapalma = new Mokepon('Tucapalma', './assets/tucapalma.png', 5)
+
+let pydos = new Mokepon('Pydos', './assets/pydos.png', 5)
 
 function iniciarJuego() {
 
