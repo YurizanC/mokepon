@@ -35,17 +35,23 @@ body {
     width: 140px;
     height: 180px;
     background: #114685;
-    padding: 10px;
+    padding: 15px; /* antes era 10px */
     box-sizing: border-box;
     border-radius: 20px;
 
     display: flex ;
+    flex-direction: column;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
 }
 
-.tarjeta-de-mokepon img{
-    width: 120px;
+.tarjeta-de-mokepon p {
+    margin: 0 0 15px 0;
+    color: white;
+}
+
+.tarjeta-de-mokepon img {
+    width: 110px; /* Antes 120px */
     border-radius: 20px;
 }
 
@@ -79,7 +85,7 @@ input:checked + label {
     box-sizing: border-box;
     border-radius: 20px;
     border-color: transparent;
-    width:100px;
+    width:80px;
     color:white;
     font-family: "Poppins", sans-serif;
 }
@@ -121,8 +127,38 @@ input:checked + label {
     align-items: center;
     gap: 8px;
 }
-@media (max-width: 360px){
+
+#ver-mapa {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+#ver-mapa button {
+    width: 80px;
+    height: 40px;
+    border-radius: 20px;
+    background: transparent;
+    border: 2px solid white;
+    color: white;
+    font-family: "Poppins", sans-serif;
+    margin: 10px 0;
+}
+
+@media (max-width: 560px){
     .tarjetas, .tarjetas-ataques{
-        flex-direction: column;;
+        flex-direction: column;
     }
+}
+
+@media (max-width: 300px){
+    #ver-mapa div {
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+    }
+}
+
+.tarjeta-de-mokepon img[src*="ratigueya"] {
+    transform: translateY(20px);
 }
