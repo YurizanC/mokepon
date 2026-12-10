@@ -22,7 +22,9 @@ const sectionVerMapa = document.getElementById('ver-mapa')
 const mapa = document.getElementById('mapa')
 
 let jugadorId = null
+let enemigoId = null
 let mokepones = []
+let mokeponesEnemigos = []
 let ataqueJugador =[]
 let ataqueEnemigo = []
 let opcionDeMokepones
@@ -64,7 +66,8 @@ mapa.width = anchoDelMapa
 mapa.height = alturaQueBuscamos
 
 class Mokepon {
-  constructor(nombre, foto, vida, fotoMapa) {
+  constructor(nombre, foto, vida, fotoMapa, id = null) {
+    this.id = id
     this.nombre = nombre
     this.foto = foto
     this.vida = vida
@@ -102,113 +105,65 @@ let tucapalma = new Mokepon('Tucapalma', './assets/tucapalma.png', 5, './assets/
 
 let pydos = new Mokepon('Pydos', './assets/pydos.png', 5, './assets/pydos_head.png')
 
-let hipodogeEnemigo = new Mokepon('Hipodoge', './assets/hipodoge.png', 5, './assets/hipodoge_head.png')
+const HIPODOGE_ATAQUES = [
+    { nombre: '💧', id: 'boton-agua'},
+    { nombre: '💧', id: 'boton-agua'},
+    { nombre: '💧', id: 'boton-agua'},
+    { nombre: '🔥', id: 'boton-fuego'},
+    { nombre: '🌱', id: 'boton-tierra'},
+]
 
-let capipepoEnemigo = new Mokepon('Capipepo', './assets/capipepo.png', 5, './assets/capipepo_head.png')
+hipodoge.ataques.push(...HIPODOGE_ATAQUES)
 
-let ratigueyaEnemigo = new Mokepon('Ratigueya', './assets/ratigueya.png', 5, './assets/ratigueya_head.png')
+const CAPIPEPO_ATAQUES = [
+    { nombre: '🌱', id: 'boton-tierra'},
+    { nombre: '🌱', id: 'boton-tierra'},
+    { nombre: '🌱', id: 'boton-tierra'},
+    { nombre: '💧', id: 'boton-agua'},
+    { nombre: '🔥', id: 'boton-fuego'},
+]
 
-let langostelvisEnemigo = new Mokepon('Langostelvis', './assets/langostelvis.png', 5, './assets/langostelvis_head.png')
+capipepo.ataques.push(...CAPIPEPO_ATAQUES)
 
-let tucapalmaEnemigo = new Mokepon('Tucapalma', './assets/tucapalma.png', 5, './assets/tucapalma_head.png')
+const RATIGUEYA_ATAQUES = [
+    { nombre: '🔥', id: 'boton-fuego'},
+    { nombre: '🔥', id: 'boton-fuego'},
+    { nombre: '🔥', id: 'boton-fuego'},
+    { nombre: '💧', id: 'boton-agua'},
+    { nombre: '🌱', id: 'boton-tierra'},
+]
 
-let pydosEnemigo = new Mokepon('Pydos', './assets/pydos.png', 5, './assets/pydos_head.png')
+ratigueya.ataques.push(...RATIGUEYA_ATAQUES)
 
-hipodoge.ataques.push(
+const LANGOSTELVIS_ATAQUES = [
     { nombre: '💧', id: 'boton-agua'},
     { nombre: '💧', id: 'boton-agua'},
     { nombre: '💧', id: 'boton-agua'},
     { nombre: '🔥', id: 'boton-fuego'},
     { nombre: '🌱', id: 'boton-tierra'},
-)
+]
 
-hipodogeEnemigo.ataques.push(
-    { nombre: '💧', id: 'boton-agua'},
-    { nombre: '💧', id: 'boton-agua'},
-    { nombre: '💧', id: 'boton-agua'},
-    { nombre: '🔥', id: 'boton-fuego'},
-    { nombre: '🌱', id: 'boton-tierra'},
-)
+langostelvis.ataques.push(...LANGOSTELVIS_ATAQUES)
 
-capipepo.ataques.push(
+const TUCAPALMA_ATAQUES = [
     { nombre: '🌱', id: 'boton-tierra'},
     { nombre: '🌱', id: 'boton-tierra'},
     { nombre: '🌱', id: 'boton-tierra'},
     { nombre: '💧', id: 'boton-agua'},
     { nombre: '🔥', id: 'boton-fuego'},
-)
+]
 
-capipepoEnemigo.ataques.push(
-    { nombre: '🌱', id: 'boton-tierra'},
-    { nombre: '🌱', id: 'boton-tierra'},
-    { nombre: '🌱', id: 'boton-tierra'},
-    { nombre: '💧', id: 'boton-agua'},
-    { nombre: '🔥', id: 'boton-fuego'},
-)
+tucapalma.ataques.push(...TUCAPALMA_ATAQUES)
 
-ratigueya.ataques.push(
+const PYDOS_ATAQUES = [
     { nombre: '🔥', id: 'boton-fuego'},
     { nombre: '🔥', id: 'boton-fuego'},
     { nombre: '🔥', id: 'boton-fuego'},
     { nombre: '💧', id: 'boton-agua'},
     { nombre: '🌱', id: 'boton-tierra'},
-)
+]
 
-ratigueyaEnemigo.ataques.push(
-    { nombre: '🔥', id: 'boton-fuego'},
-    { nombre: '🔥', id: 'boton-fuego'},
-    { nombre: '🔥', id: 'boton-fuego'},
-    { nombre: '💧', id: 'boton-agua'},
-    { nombre: '🌱', id: 'boton-tierra'},
-)
-
-langostelvis.ataques.push(
-    { nombre: '💧', id: 'boton-agua'},
-    { nombre: '💧', id: 'boton-agua'},
-    { nombre: '💧', id: 'boton-agua'},
-    { nombre: '🔥', id: 'boton-fuego'},
-    { nombre: '🌱', id: 'boton-tierra'},
-)
-
-langostelvisEnemigo.ataques.push(
-    { nombre: '💧', id: 'boton-agua'},
-    { nombre: '💧', id: 'boton-agua'},
-    { nombre: '💧', id: 'boton-agua'},
-    { nombre: '🔥', id: 'boton-fuego'},
-    { nombre: '🌱', id: 'boton-tierra'},
-)
-
-tucapalma.ataques.push(
-    { nombre: '🌱', id: 'boton-tierra'},
-    { nombre: '🌱', id: 'boton-tierra'},
-    { nombre: '🌱', id: 'boton-tierra'},
-    { nombre: '💧', id: 'boton-agua'},
-    { nombre: '🔥', id: 'boton-fuego'},
-)
-
-tucapalmaEnemigo.ataques.push(
-    { nombre: '🌱', id: 'boton-tierra'},
-    { nombre: '🌱', id: 'boton-tierra'},
-    { nombre: '🌱', id: 'boton-tierra'},
-    { nombre: '💧', id: 'boton-agua'},
-    { nombre: '🔥', id: 'boton-fuego'},
-)
-
-pydos.ataques.push(
-    { nombre: '🔥', id: 'boton-fuego'},
-    { nombre: '🔥', id: 'boton-fuego'},
-    { nombre: '🔥', id: 'boton-fuego'},
-    { nombre: '💧', id: 'boton-agua'},
-    { nombre: '🌱', id: 'boton-tierra'},
-)
-
-pydosEnemigo.ataques.push(
-    { nombre: '🔥', id: 'boton-fuego'},
-    { nombre: '🔥', id: 'boton-fuego'},
-    { nombre: '🔥', id: 'boton-fuego'},
-    { nombre: '💧', id: 'boton-agua'},
-    { nombre: '🌱', id: 'boton-tierra'},
-)
+pydos.ataques.push(...PYDOS_ATAQUES)
 
 mokepones.push(hipodoge, capipepo, ratigueya, langostelvis, tucapalma, pydos)
 
@@ -245,7 +200,7 @@ function iniciarJuego() {
 }
 
 function unirseAlJuego() {
-  fetch("http://localhost:8080/unirse")
+  fetch("http://192.168.1.54:8080/unirse")
   .then(function (res) {
     if(res.ok) {
       res.text()
@@ -259,8 +214,6 @@ function unirseAlJuego() {
   }
 
 function seleccionarMascotaJugador() {
-
-  sectionSeleccionarMascota.style.display = 'none'
 
     if(inputHipodoge.checked) {
       spanMascotaJugador.innerHTML = inputHipodoge.id
@@ -282,7 +235,10 @@ function seleccionarMascotaJugador() {
       mascotaJugador = inputPydos.id
     } else {
       alert('Selecciona una mascota')
+      return
     }
+
+    sectionSeleccionarMascota.style.display = 'none'
 
     seleccionarMokepon(mascotaJugador)
 
@@ -293,7 +249,7 @@ function seleccionarMascotaJugador() {
 }
 
 function seleccionarMokepon(mascotaJugador){
-  fetch(`http://localhost:8080/mokepon/${jugadorId}`, {
+  fetch(`http://192.168.1.54:8080/mokepon/${jugadorId}`, {
     method:"post",
     headers: {
       "Content-Type": "application/json"
@@ -351,9 +307,40 @@ function secuenciaAtaque() {
         boton.style.background = '#112f58'
         boton.disabled = true
       }
-      ataqueAleatorioEnemigo()
+      if(ataqueJugador.length === 5){
+        enviarAtaques()
+      }
     })
   })
+}
+
+function enviarAtaques() {
+  fetch(`http://192.168.1.54:8080/mokepon/${jugadorId}/ataques`, {
+    method: "post",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      ataques: ataqueJugador
+    })
+  })
+
+  intervalo = setInterval(obtenerAtaques, 50)
+}
+
+function obtenerAtaques() {
+  fetch(`http://192.168.1.54:8080/mokepon/${enemigoId}/ataques`)
+    .then(function (res) {
+      if (res.ok) {
+        res.json()
+          .then(function ({ataques }){
+            if(ataques.length === 5) {
+              ataqueEnemigo = ataques
+              combate()
+            }
+          })
+      }
+    })
 }
 
 function seleccionarMascotaEnemigo(enemigo) {
@@ -394,6 +381,7 @@ function indexAmbosOponentes(jugador,enemigo) {
 }
 
 function combate() {
+  clearInterval(intervalo)
 
   for (let index = 0; index < ataqueJugador.length; index++) {
     if (ataqueJugador[index] == ataqueEnemigo[index]) {
@@ -480,21 +468,57 @@ function pintarCanvas() {
       mapa.height
     )
     mascotaJugadorObjeto.pintarMokepon()
-    hipodogeEnemigo.pintarMokepon()
-    capipepoEnemigo.pintarMokepon()
-    ratigueyaEnemigo.pintarMokepon()
-    langostelvisEnemigo.pintarMokepon()
-    tucapalmaEnemigo.pintarMokepon()
-    pydosEnemigo.pintarMokepon()
 
-    if(mascotaJugadorObjeto.velocidadX !== 0 || mascotaJugadorObjeto.velocidadY !== 0) {
-      revisarColision(hipodogeEnemigo)
-      revisarColision(capipepoEnemigo)
-      revisarColision(ratigueyaEnemigo)
-      revisarColision(langostelvisEnemigo)
-      revisarColision(tucapalmaEnemigo)
-      revisarColision(pydosEnemigo)
+    enviarPosicion(mascotaJugadorObjeto.x, mascotaJugadorObjeto.y)
+
+    mokeponesEnemigos.forEach(function (mokepon) {
+      mokepon.pintarMokepon()
+      revisarColision(mokepon)
+    })
+
+}
+
+function enviarPosicion(x, y) {
+  fetch(`http://192.168.1.54:8080/mokepon/${jugadorId}/posicion`, {
+    method: "post",
+    headers: {
+      "Content-Type" : "application/json"
+    },
+    body: JSON.stringify({
+      x,
+      y
+    })
+  })
+  .then(function (res) {
+    if(res.ok) {
+      res.json()
+        .then(function({enemigos}) {
+          console.log(enemigos)
+          mokeponesEnemigos = enemigos.map(function(enemigo){
+            let mokeponEnemigo = null
+            const mokeponNombre = enemigo.mokepon.nombre || ""
+            if(mokeponNombre == "Hipodoge") {
+              mokeponEnemigo = new Mokepon('Hipodoge', './assets/hipodoge.png', 5, './assets/hipodoge_head.png', enemigo.id)
+            } else if (mokeponNombre == "Capipepo"){
+              mokeponEnemigo = new Mokepon('Capipepo', './assets/capipepo.png', 5, './assets/capipepo_head.png', enemigo.id)
+            } else if (mokeponNombre == "Ratigueya"){
+              mokeponEnemigo = new Mokepon('Ratigueya', './assets/ratigueya.png', 5, './assets/ratigueya_head.png', enemigo.id)
+            } else if(mokeponNombre == "Langostelvis") {
+              mokeponEnemigo = new Mokepon('Langostelvis', './assets/langostelvis.png', 5, './assets/langostelvis_head.png', enemigo.id)
+            } else if(mokeponNombre == "Tucapalma") {
+              mokeponEnemigo = new Mokepon('Tucapalma', './assets/tucapalma.png', 5, './assets/tucapalma_head.png', enemigo.id)
+            } else if (mokeponNombre == "Pydos") {
+              mokeponEnemigo = new Mokepon('Pydos', './assets/pydos.png', 5, './assets/pydos_head.png', enemigo.id)
+            }
+
+            mokeponEnemigo.x = enemigo.x
+            mokeponEnemigo.y = enemigo.y
+
+            return mokeponEnemigo
+          })
+        })
     }
+  })
 }
 
 function moverDerecha() {
@@ -579,6 +603,8 @@ function revisarColision(enemigo) {
   detenerMovimiento()
   clearInterval(intervalo)
   console.log('Se detecto una colision');
+
+  enemigoId = enemigo.id
   sectionSeleccionarAtaque.style.display = 'flex'
   sectionVerMapa.style.display = 'none'
   seleccionarMascotaEnemigo(enemigo)
